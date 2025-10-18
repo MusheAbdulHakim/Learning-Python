@@ -66,4 +66,40 @@ class D(C):
 #     print('type error')
 # finally: ## This will execute before the OSException is raised
 #     print('going finals')
+
+
+def testFinal():
+    try:
+        with open('wild') as file:
+            file.read()
+    except TypeError as e:
+        print('type error')
+    finally: ## return statement will prevent the OSException from being raised
+        # print('going finals')
+        return "returning string"
     
+
+
+def exceptGroup():
+    raise ExceptionGroup('grouping',[
+        OSError(1),
+        TypeError(2),
+        SystemError(3),
+        ExceptionGroup(
+            "group2",
+            [
+                OSError(4),
+                RecursionError(5)
+            ]
+        )  
+    ])
+
+
+# try:
+#     exceptGroup()
+# except* TypeError as er:
+    # print("Type error occuring", er)
+# except OSError as er: ## without * exception won't be caught
+    ## er.add_note("to add note to the exception")
+#     print("os erro", er)
+
